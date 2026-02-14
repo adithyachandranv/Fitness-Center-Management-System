@@ -1,0 +1,112 @@
+{% extends "user_portal/base.html" %}
+
+{% block title %}Our Trainers{% endblock %}
+
+{% block extra_css %}
+<style>
+    .trainer-card {
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        overflow: hidden;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .trainer-card:active {
+        transform: scale(0.97);
+    }
+
+    .trainer-photo {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+    }
+
+    .trainer-placeholder {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .trainer-info {
+        padding: 12px;
+    }
+
+    .trainer-name {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: #212529;
+        margin: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .trainer-specialization {
+        font-size: 0.75rem;
+        color: #6c757d;
+        margin: 2px 0 0 0;
+    }
+
+    .specialization-badge {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 12px;
+        font-size: 0.7rem;
+        font-weight: 500;
+        background: #e8f0fe;
+        color: #1a73e8;
+        margin-top: 6px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- Header with back button -->
+<div class="d-flex align-items-center mb-4">
+    <a href="{% url 'portal_home' %}" class="text-decoration-none me-3">
+        <i class="bi bi-arrow-left fs-5 text-dark"></i>
+    </a>
+    <h5 class="mb-0">Our Trainers</h5>
+</div>
+
+{% if trainers %}
+<div class="row g-3">
+    {% for trainer in trainers %}
+    <div class="col-6">
+        <div class="trainer-card">
+            {% if trainer.photo %}
+            <img src="{{ trainer.photo.url }}" alt="{{ trainer.name }}" class="trainer-photo">
+            {% else %}
+            <div class="trainer-placeholder">
+                <i class="bi bi-person-fill text-white" style="font-size: 3rem;"></i>
+            </div>
+            {% endif %}
+            <div class="trainer-info">
+                <p class="trainer-name">{{ trainer.name }}</p>
+                <p class="trainer-specialization">{{ trainer.get_specialization_display }}</p>
+                <span class="specialization-badge">
+                    <i class="bi bi-award-fill me-1"></i>{{ trainer.specialization }}
+                </span>
+                <a href="{% url 'portal_book_session' trainer.pk %}" class="btn btn-sm btn-primary w-100 mt-2"
+                    style="border-radius: 8px; font-size: 0.78rem; font-weight: 600;">
+                    <i class="bi bi-calendar-plus me-1"></i>Book Session
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="text-center py-5 text-muted">
+    <i class="bi bi-people fs-1 mb-3 d-block opacity-50"></i>
+    <h6>No Trainers Available</h6>
+    <p class="small">Trainers will appear here once they are added.</p>
+</div>
+{% endif %}
+
+{% endblock %}

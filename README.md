@@ -5,15 +5,27 @@ A comprehensive web-based management system for gyms and fitness centers, built 
 ## Features
 
 -   **Member Management**: Register and manage member profiles, including measurement tracking.
--   **Staff Management**: Manage trainers and other staff members.
+-   **Staff Management**: Manage trainers and other staff members with photo uploads.
 -   **Attendance System**: Track member attendance efficiently using **QR Codes**.
 -   **Workout Plans**: Create and assign personalized workout routines to members.
 -   **Nutrition & Diet**: Manage diet plans and nutritional guidance.
 -   **Membership Plans**: Configure and manage different membership tiers and pricing.
 -   **Equipment Management**: Track gym equipment inventory and maintenance.
 -   **Training Sessions**: Schedule and manage training sessions.
--   **User Portal**: Dedicated portal for members to view their plans and progress.
 -   **Authentication**: Secure login and registration system.
+
+### User Portal
+
+A dedicated mobile-friendly portal for members, accessible at `/portal/`.
+
+-   **Dashboard**: Personalized home page with membership status, assigned plans, trainers, and upcoming sessions.
+-   **Body Metrics**: Track weight, height, BMI, and body fat over time.
+-   **Trainers**: Browse all active trainers with photos and specializations.
+-   **Session Booking**: Book training sessions directly from trainer profiles.
+-   **My Sessions**: View upcoming/past sessions with mark-complete functionality.
+-   **QR Code**: Personal QR code for attendance check-in.
+-   **Notification System**: Automatic alerts when new trainers, equipment, workout plans, diet plans, or membership plans are added. Bell icon with unread badge on the dashboard.
+-   **Inactive Plan Restriction**: Members with expired or no membership plan can only access the home page and logout. All other features (metrics, QR, sessions, trainers, booking) are locked until the plan is renewed.
 
 ## Technologies Used
 
@@ -102,7 +114,16 @@ Follow these steps to set up the project locally:
 -   `staff/`: Staff and trainer management.
 -   `membership_plans/`: Membership tier configuration.
 -   `training_sessions/`: Scheduling for training sessions.
--   `user_portal/`: Member-facing dashboard.
+-   `user_portal/`: Member-facing portal (views, models, signals, context processors).
 -   `templates/`: HTML templates for the application.
 -   `static/`: Static files (CSS, JS, Images).
--   `media/`: User-uploaded content.
+-   `media/`: User-uploaded content (photos, QR codes).
+
+## Test Accounts
+
+| Username | Password | Role | Status |
+|---|---|---|---|
+| `expired_user1` | `test1234` | Member (Rahul Sharma) | Expired plan |
+| `expired_user2` | `test1234` | Member (Priya Nair) | No plan assigned |
+
+Use these accounts to test inactive member restrictions at `/portal/login/`.

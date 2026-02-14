@@ -21,7 +21,7 @@ def trainer_list(request):
 @login_required
 @user_passes_test(is_admin)
 def add_trainer(request):
-    form = TrainerForm(request.POST or None)
+    form = TrainerForm(request.POST or None, request.FILES or None)
     if form.is_valid():
         form.save()
         return redirect("trainer_list")
@@ -32,7 +32,7 @@ def add_trainer(request):
 @user_passes_test(is_admin)
 def edit_trainer(request, pk):
     trainer = get_object_or_404(Trainer, pk=pk)
-    form = TrainerForm(request.POST or None, instance=trainer)
+    form = TrainerForm(request.POST or None, request.FILES or None, instance=trainer)
     if form.is_valid():
         form.save()
         return redirect("trainer_list")

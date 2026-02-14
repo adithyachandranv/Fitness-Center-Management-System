@@ -5,7 +5,7 @@ from .models import Trainer, Session
 class TrainerForm(forms.ModelForm):
     class Meta:
         model = Trainer
-        fields = ['name', 'phone', 'specialization', 'is_active']
+        fields = ['name', 'phone', 'specialization', 'photo', 'is_active']
         widgets = {
             'name': forms.TextInput(
                 attrs={'class': 'form-control', 'placeholder': 'Trainer name'}
@@ -15,6 +15,9 @@ class TrainerForm(forms.ModelForm):
             ),
             'specialization': forms.Select(
                 attrs={'class': 'form-select'}
+            ),
+            'photo': forms.ClearableFileInput(
+                attrs={'class': 'form-control'}
             ),
             'is_active': forms.CheckboxInput(
                 attrs={'class': 'form-check-input'}

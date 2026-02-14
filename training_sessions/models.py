@@ -18,6 +18,7 @@ class Trainer(models.Model):
     specialization = models.CharField(
         max_length=20, choices=SPECIALIZATION_CHOICES, default='Personal'
     )
+    photo = models.ImageField(upload_to='trainers/', blank=True, null=True)
     is_active = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
@@ -52,12 +53,21 @@ class Session(models.Model):
     def __str__(self):
         return f"{self.trainer.name} → {self.member.name} on {self.date} at {self.start_time}"
 
+    @property
     def end_time(self):
         """Session is always 1 hour long."""
         from datetime import timedelta, datetime
         start_dt = datetime.combine(self.date, self.start_time)
         end_dt = start_dt + timedelta(hours=1)
         return end_dt.time()
+
+    @property
+    def formatted_start_time(self):
+        return self.start_time.strftime('%I:%M %p')
+
+    @property
+    def formatted_end_time(self):
+        return self.end_time.strftime('%I:%M %p')
 
     def clean(self):
         """Prevent double-booking: a trainer can only have one session at a time."""

@@ -1,0 +1,207 @@
+{% extends "user_portal/base.html" %}
+
+{% block title %}My Sessions{% endblock %}
+
+{% block extra_css %}
+<style>
+    .session-card {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        padding: 14px;
+        margin-bottom: 10px;
+    }
+
+    .session-top {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .session-date-box {
+        background: #f0f4ff;
+        border-radius: 10px;
+        padding: 8px 10px;
+        text-align: center;
+        min-width: 52px;
+    }
+
+    .session-date-box .day {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #0d6efd;
+        line-height: 1;
+    }
+
+    .session-date-box .month {
+        font-size: 0.65rem;
+        color: #6c757d;
+        text-transform: uppercase;
+    }
+
+    .session-details {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .session-trainer {
+        font-weight: 600;
+        font-size: 0.9rem;
+        margin: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .session-time {
+        font-size: 0.75rem;
+        color: #6c757d;
+        margin: 2px 0 0 0;
+    }
+
+    .badge-completed {
+        background: #d4edda;
+        color: #155724;
+        font-size: 0.7rem;
+        padding: 4px 8px;
+        border-radius: 20px;
+        font-weight: 500;
+    }
+
+    .badge-scheduled {
+        background: #cce5ff;
+        color: #004085;
+        font-size: 0.7rem;
+        padding: 4px 8px;
+        border-radius: 20px;
+        font-weight: 500;
+    }
+
+    .badge-cancelled {
+        background: #f8d7da;
+        color: #721c24;
+        font-size: 0.7rem;
+        padding: 4px 8px;
+        border-radius: 20px;
+        font-weight: 500;
+    }
+
+    .section-label {
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: #6c757d;
+        margin-bottom: 10px;
+        margin-top: 6px;
+    }
+
+    .btn-complete {
+        display: block;
+        width: 100%;
+        margin-top: 10px;
+        padding: 8px;
+        border: none;
+        border-radius: 8px;
+        background: linear-gradient(135deg, #28a745, #20c997);
+        color: #fff;
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: opacity 0.2s;
+    }
+
+    .btn-complete:active {
+        opacity: 0.7;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<h5 class="mb-4">My Sessions</h5>
+
+<!-- Upcoming Sessions -->
+<p class="section-label">
+    <i class="bi bi-clock me-1"></i> Upcoming
+</p>
+
+{% if upcoming %}
+{% for session in upcoming %}
+<div class="session-card">
+    <div class="session-top">
+        <div class="session-date-box">
+            <span class="day">{{ session.date|date:"d" }}</span>
+            <span class="month">{{ session.date|date:"M" }}</span>
+        </div>
+        <div class="session-details">
+            <p class="session-trainer">{{ session.trainer.name }}</p>
+            <p class="session-time">
+                <i class="bi bi-clock me-1"></i>{{ session.formatted_start_time }} – {{ session.formatted_end_time }}
+            </p>
+            <p class="session-time">
+                <i class="bi bi-tag me-1"></i>{{ session.trainer.get_specialization_display }}
+            </p>
+        </div>
+        <span class="badge-scheduled">Scheduled</span>
+    </div>
+
+    <!-- Mark Complete button -->
+    <form method="POST" action="{% url 'portal_session_complete' session.pk %}">
+        {% csrf_token %}
+        <button type="submit" class="btn-complete">
+            <i class="bi bi-check-circle me-1"></i> Mark as Completed
+        </button>
+    </form>
+</div>
+{% endfor %}
+{% else %}
+<div class="session-card">
+    <div class="text-center text-muted py-2">
+        <i class="bi bi-calendar-x d-block mb-1" style="font-size: 1.5rem; opacity: 0.4;"></i>
+        <small>No upcoming sessions</small>
+    </div>
+</div>
+{% endif %}
+
+<!-- Past Sessions -->
+<p class="section-label mt-4">
+    <i class="bi bi-check-circle me-1"></i> Past Sessions
+</p>
+
+{% if past %}
+{% for session in past %}
+<div class="session-card">
+    <div class="session-top">
+        <div class="session-date-box">
+            <span class="day">{{ session.date|date:"d" }}</span>
+            <span class="month">{{ session.date|date:"M" }}</span>
+        </div>
+        <div class="session-details">
+            <p class="session-trainer">{{ session.trainer.name }}</p>
+            <p class="session-time">
+                <i class="bi bi-clock me-1"></i>{{ session.formatted_start_time }} – {{ session.formatted_end_time }}
+            </p>
+            <p class="session-time">
+                <i class="bi bi-tag me-1"></i>{{ session.trainer.get_specialization_display }}
+            </p>
+        </div>
+        {% if session.status == 'Completed' %}
+        <span class="badge-completed">
+            <i class="bi bi-check2 me-1"></i>Done
+        </span>
+        {% else %}
+        <span class="badge-cancelled">Cancelled</span>
+        {% endif %}
+    </div>
+</div>
+{% endfor %}
+{% else %}
+<div class="session-card">
+    <div class="text-center text-muted py-2">
+        <i class="bi bi-inbox d-block mb-1" style="font-size: 1.5rem; opacity: 0.4;"></i>
+        <small>No past sessions yet</small>
+    </div>
+</div>
+{% endif %}
+
+{% endblock %}

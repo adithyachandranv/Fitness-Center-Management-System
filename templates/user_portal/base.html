@@ -68,6 +68,7 @@
                     Home
                 </a>
             </div>
+            {% if has_active_plan %}
             <div class="col">
                 <a href="{% url 'portal_metrics' %}"
                     class="nav-link {% if 'metrics' in request.resolver_match.url_name %}active{% endif %}">
@@ -82,6 +83,14 @@
                     My QR
                 </a>
             </div>
+            <div class="col">
+                <a href="{% url 'portal_sessions' %}"
+                    class="nav-link {% if 'sessions' in request.resolver_match.url_name %}active{% endif %}">
+                    <i class="bi bi-calendar-check nav-icon"></i>
+                    Sessions
+                </a>
+            </div>
+            {% endif %}
             <div class="col">
                 <a href="{% url 'portal_logout' %}" class="nav-link">
                     <i class="bi bi-box-arrow-right nav-icon"></i>

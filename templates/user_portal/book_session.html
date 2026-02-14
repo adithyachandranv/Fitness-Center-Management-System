@@ -1,0 +1,127 @@
+{% extends "user_portal/base.html" %}
+
+{% block title %}Book Session{% endblock %}
+
+{% block extra_css %}
+<style>
+    .trainer-header {
+        text-align: center;
+        margin-bottom: 24px;
+    }
+
+    .trainer-header-photo {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid #e0e0e0;
+        margin-bottom: 10px;
+    }
+
+    .trainer-header-placeholder {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 10px;
+        border: 3px solid #e0e0e0;
+    }
+
+    .booking-form .form-label {
+        font-weight: 600;
+        font-size: 0.85rem;
+        color: #495057;
+    }
+
+    .booking-form .form-control {
+        border-radius: 10px;
+        padding: 12px;
+        font-size: 0.9rem;
+    }
+
+    .btn-book {
+        width: 100%;
+        padding: 14px;
+        border: none;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #0d6efd, #6610f2);
+        color: #fff;
+        font-size: 1rem;
+        font-weight: 600;
+        margin-top: 20px;
+        cursor: pointer;
+        transition: opacity 0.2s;
+    }
+
+    .btn-book:active {
+        opacity: 0.8;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- Back + Title -->
+<div class="d-flex align-items-center mb-4">
+    <a href="{% url 'portal_trainers' %}" class="text-decoration-none me-3">
+        <i class="bi bi-arrow-left fs-5 text-dark"></i>
+    </a>
+    <h5 class="mb-0">Book Session</h5>
+</div>
+
+<!-- Trainer Info -->
+<div class="trainer-header">
+    {% if trainer.photo %}
+    <img src="{{ trainer.photo.url }}" alt="{{ trainer.name }}" class="trainer-header-photo">
+    {% else %}
+    <div class="trainer-header-placeholder">
+        <i class="bi bi-person-fill text-white" style="font-size: 2rem;"></i>
+    </div>
+    {% endif %}
+    <h6 class="mb-0">{{ trainer.name }}</h6>
+    <small class="text-muted">{{ trainer.get_specialization_display }}</small>
+</div>
+
+<!-- Messages -->
+{% if messages %}
+{% for msg in messages %}
+<div class="alert alert-{{ msg.tags }} alert-dismissible fade show py-2"
+    style="border-radius: 10px; font-size: 0.85rem;">
+    {{ msg }}
+    <button type="button" class="btn-close btn-close-sm" data-bs-dismiss="alert"></button>
+</div>
+{% endfor %}
+{% endif %}
+
+<!-- Booking Form -->
+<form method="POST" class="booking-form">
+    {% csrf_token %}
+
+    <div class="mb-3">
+        <label for="date" class="form-label">
+            <i class="bi bi-calendar-event me-1"></i> Session Date
+        </label>
+        <input type="date" class="form-control" id="date" name="date" min="{{ today }}" value="{{ today }}" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="time" class="form-label">
+            <i class="bi bi-clock me-1"></i> Start Time
+        </label>
+        <input type="time" class="form-control" id="time" name="time" required>
+    </div>
+
+    <p class="text-muted" style="font-size: 0.75rem;">
+        <i class="bi bi-info-circle me-1"></i>
+        Each session is 1 hour long. Trainer availability is validated automatically.
+    </p>
+
+    <button type="submit" class="btn-book">
+        <i class="bi bi-check-circle me-1"></i> Confirm Booking
+    </button>
+</form>
+
+{% endblock %}
