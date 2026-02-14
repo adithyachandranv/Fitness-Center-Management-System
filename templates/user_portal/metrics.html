@@ -1,0 +1,107 @@
+{% extends "user_portal/base.html" %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="mb-0"><i class="bi bi-heart-pulse text-danger"></i> Body Metrics</h4>
+    <a href="{% url 'portal_metrics_add' %}" class="btn btn-primary btn-sm">
+        <i class="bi bi-plus-lg"></i> Add Entry
+    </a>
+</div>
+
+{% if metrics %}
+{% for entry in metrics %}
+<div class="card mb-2">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h6 class="mb-0 text-primary">{{ entry.date|date:"M d, Y" }}</h6>
+            <div>
+                <a href="{% url 'portal_metrics_edit' entry.pk %}" class="btn btn-sm btn-outline-secondary me-1">
+                    <i class="bi bi-pencil"></i>
+                </a>
+                <form method="POST" action="{% url 'portal_metrics_delete' entry.pk %}" class="d-inline"
+                    onsubmit="return confirm('Delete this entry?')">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="row g-2 text-center">
+            {% if entry.weight %}
+            <div class="col-4">
+                <div class="bg-light rounded p-2">
+                    <small class="text-muted d-block">Weight</small>
+                    <strong>{{ entry.weight }} kg</strong>
+                </div>
+            </div>
+            {% endif %}
+            {% if entry.height %}
+            <div class="col-4">
+                <div class="bg-light rounded p-2">
+                    <small class="text-muted d-block">Height</small>
+                    <strong>{{ entry.height }} cm</strong>
+                </div>
+            </div>
+            {% endif %}
+            {% if entry.body_fat_percentage %}
+            <div class="col-4">
+                <div class="bg-light rounded p-2">
+                    <small class="text-muted d-block">Body Fat</small>
+                    <strong>{{ entry.body_fat_percentage }}%</strong>
+                </div>
+            </div>
+            {% endif %}
+            {% if entry.chest %}
+            <div class="col-4">
+                <div class="bg-light rounded p-2">
+                    <small class="text-muted d-block">Chest</small>
+                    <strong>{{ entry.chest }} cm</strong>
+                </div>
+            </div>
+            {% endif %}
+            {% if entry.waist %}
+            <div class="col-4">
+                <div class="bg-light rounded p-2">
+                    <small class="text-muted d-block">Waist</small>
+                    <strong>{{ entry.waist }} cm</strong>
+                </div>
+            </div>
+            {% endif %}
+            {% if entry.hips %}
+            <div class="col-4">
+                <div class="bg-light rounded p-2">
+                    <small class="text-muted d-block">Hips</small>
+                    <strong>{{ entry.hips }} cm</strong>
+                </div>
+            </div>
+            {% endif %}
+            {% if entry.arms %}
+            <div class="col-4">
+                <div class="bg-light rounded p-2">
+                    <small class="text-muted d-block">Arms</small>
+                    <strong>{{ entry.arms }} cm</strong>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        {% if entry.notes %}
+        <div class="mt-2">
+            <small class="text-muted"><i class="bi bi-sticky"></i> {{ entry.notes }}</small>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endfor %}
+{% else %}
+<div class="text-center py-5 text-muted">
+    <i class="bi bi-heart-pulse fs-1 mb-3 d-block opacity-50"></i>
+    <p class="mb-2">No metrics recorded yet</p>
+    <a href="{% url 'portal_metrics_add' %}" class="btn btn-primary">Add Your First Entry</a>
+</div>
+{% endif %}
+
+{% endblock %}

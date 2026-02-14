@@ -1,0 +1,75 @@
+{% extends "admin_base.html" %}
+{% load widget_tweaks %}
+
+{% block title %}Edit Staff{% endblock %}
+{% block page_title %}Edit Staff Member{% endblock %}
+
+{% block content %}
+
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        {% if form.errors %}
+        <div class="alert alert-danger">{{ form.errors }}</div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Full Name</label>
+                    {{ form.name }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Phone</label>
+                    {{ form.phone }}
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Email</label>
+                    {{ form.email }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Role</label>
+                    {{ form.role }}
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Shift</label>
+                    {{ form.shift }}
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Salary (₹)</label>
+                    {{ form.salary }}
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Join Date</label>
+                    {{ form.join_date }}
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Address</label>
+                {{ form.address }}
+            </div>
+
+            <div class="mb-3">
+                <div class="form-check">
+                    {{ form.is_active }}
+                    <label class="form-check-label ms-2">Active</label>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Update Staff</button>
+            <a href="{% url 'staff_list' %}" class="btn btn-secondary ms-2">Cancel</a>
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

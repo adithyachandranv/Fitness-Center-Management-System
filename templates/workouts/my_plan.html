@@ -1,0 +1,51 @@
+{% extends "admin_base.html" %}
+
+{% block title %}My Workout Plan{% endblock %}
+{% block page_title %}My Workout Plan{% endblock %}
+
+{% block content %}
+
+{% if plan %}
+<div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">{{ plan.name }}</h5>
+    </div>
+    <div class="card-body">
+        <div class="row mb-3">
+            <div class="col-md-4">
+                <strong>Difficulty:</strong>
+                {% if plan.difficulty == "Beginner" %}
+                <span class="badge bg-success">Beginner</span>
+                {% elif plan.difficulty == "Intermediate" %}
+                <span class="badge bg-warning text-dark">Intermediate</span>
+                {% elif plan.difficulty == "Advanced" %}
+                <span class="badge bg-danger">Advanced</span>
+                {% endif %}
+            </div>
+            <div class="col-md-4">
+                <strong>Duration:</strong> {{ plan.duration_weeks }} weeks
+            </div>
+            <div class="col-md-4">
+                <strong>Created:</strong> {{ plan.created_at|date:"M d, Y" }}
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <h6>Description</h6>
+            <p>{{ plan.description }}</p>
+        </div>
+
+        <div class="mb-3">
+            <h6>Exercises / Routine</h6>
+            <pre class="bg-light p-3 rounded">{{ plan.exercises }}</pre>
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="alert alert-info">
+    <strong>No workout plan assigned.</strong>
+    Please contact the admin to get a workout plan assigned to you.
+</div>
+{% endif %}
+
+{% endblock %}

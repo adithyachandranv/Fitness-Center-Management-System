@@ -1,0 +1,77 @@
+{% extends "user_portal/base.html" %}
+
+{% block content %}
+
+<div class="d-flex align-items-center mb-4">
+    <a href="{% url 'portal_metrics' %}" class="btn btn-outline-secondary btn-sm me-3">
+        <i class="bi bi-arrow-left"></i>
+    </a>
+    <h4 class="mb-0">{{ title }}</h4>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        {% if form.errors %}
+        <div class="alert alert-danger">
+            {{ form.errors }}
+        </div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label">Date</label>
+                {{ form.date }}
+            </div>
+
+            <div class="row g-2">
+                <div class="col-6 mb-3">
+                    <label class="form-label">Weight (kg)</label>
+                    {{ form.weight }}
+                </div>
+                <div class="col-6 mb-3">
+                    <label class="form-label">Height (cm)</label>
+                    {{ form.height }}
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Body Fat %</label>
+                {{ form.body_fat_percentage }}
+            </div>
+
+            <h6 class="text-muted text-uppercase mt-4 mb-3" style="font-size: 0.8rem;">Measurements (cm)</h6>
+
+            <div class="row g-2">
+                <div class="col-6 mb-3">
+                    <label class="form-label">Chest</label>
+                    {{ form.chest }}
+                </div>
+                <div class="col-6 mb-3">
+                    <label class="form-label">Waist</label>
+                    {{ form.waist }}
+                </div>
+                <div class="col-6 mb-3">
+                    <label class="form-label">Hips</label>
+                    {{ form.hips }}
+                </div>
+                <div class="col-6 mb-3">
+                    <label class="form-label">Arms</label>
+                    {{ form.arms }}
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Notes</label>
+                {{ form.notes }}
+            </div>
+
+            <div class="d-grid">
+                <button type="submit" class="btn btn-primary btn-lg">Save</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

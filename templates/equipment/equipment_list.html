@@ -1,0 +1,55 @@
+{% extends "admin_base.html" %}
+
+{% block title %}Equipment{% endblock %}
+{% block page_title %}Equipment{% endblock %}
+
+{% block content %}
+
+<a href="{% url 'add_equipment' %}" class="btn btn-primary mb-3">Add Equipment</a>
+
+<table class="table table-bordered table-striped bg-white">
+    <tr>
+        <th>Name</th>
+        <th>Category</th>
+        <th>Qty</th>
+        <th>Condition</th>
+        <th>Purchase Date</th>
+        <th>Last Maintenance</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for item in equipment %}
+    <tr>
+        <td>{{ item.name }}</td>
+        <td>{{ item.category }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>
+            {% if item.condition == "New" %}
+                <span class="badge bg-success">New</span>
+            {% elif item.condition == "Good" %}
+                <span class="badge bg-info">Good</span>
+            {% elif item.condition == "Fair" %}
+                <span class="badge bg-warning text-dark">Fair</span>
+            {% elif item.condition == "Needs Repair" %}
+                <span class="badge bg-danger">Needs Repair</span>
+            {% elif item.condition == "Out of Service" %}
+                <span class="badge bg-dark">Out of Service</span>
+            {% endif %}
+        </td>
+        <td>{{ item.purchase_date }}</td>
+        <td>{{ item.last_maintenance_date|default:"—" }}</td>
+        <td>
+            <a href="{% url 'edit_equipment' item.id %}" class="btn btn-sm btn-warning">Edit</a>
+            <a href="{% url 'delete_equipment' item.id %}"
+               class="btn btn-sm btn-danger"
+               onclick="return confirm('Delete this equipment?')">Delete</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="7" class="text-center text-muted">No equipment added yet.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

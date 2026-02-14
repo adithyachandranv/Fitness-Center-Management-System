@@ -1,0 +1,78 @@
+{% extends "admin_base.html" %}
+
+{% block title %}Members{% endblock %}
+{% block page_title %}Members{% endblock %}
+
+{% block content %}
+
+<a href="{% url 'add_member' %}" class="btn btn-primary mb-3">Add Member</a>
+
+<table class="table table-bordered table-striped bg-white">
+    <tr>
+        <th>Name</th>
+        <th>Phone</th>
+        <th>Plan</th>
+        <th>Amount Paid</th>
+        <th>Expiry</th>
+        <th>Status</th>
+        <th>Workout Plan</th>
+        <th>Diet Plan</th>
+        <th>QR Code</th>
+        <th>Metrics</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for member in members %}
+    <tr>
+        <td>{{ member.name }}</td>
+        <td>{{ member.phone }}</td>
+        <td>
+            {% if member.membership_plan %}
+            <span class="badge bg-primary">{{ member.membership_plan.name }}</span>
+            {% else %}
+            <span class="text-muted">None</span>
+            {% endif %}
+        </td>
+        <td>₹{{ member.amount_paid }}</td>
+        <td>{{ member.expiry_date }}</td>
+        <td>
+            {% if member.is_active %}
+            <span class="badge bg-success">Active</span>
+            {% else %}
+            <span class="badge bg-danger">Expired</span>
+            {% endif %}
+        </td>
+        <td>
+            {% if member.workout_plan %}
+            {{ member.workout_plan.name }}
+            {% else %}
+            <span class="text-muted">None</span>
+            {% endif %}
+            <a href="{% url 'assign_plan' member.id %}" class="btn btn-sm btn-outline-primary ms-1">Assign</a>
+        </td>
+        <td>
+            {% if member.diet_plan %}
+            {{ member.diet_plan.name }}
+            {% else %}
+            <span class="text-muted">None</span>
+            {% endif %}
+            <a href="{% url 'assign_diet' member.id %}" class="btn btn-sm btn-outline-success ms-1">Assign</a>
+        </td>
+        <td>
+            <a href="{% url 'view_qr_code' member.id %}" class="btn btn-sm btn-outline-dark">View QR</a>
+        </td>
+        <td>
+            <a href="{% url 'member_metrics' member.id %}" class="btn btn-sm btn-outline-info">
+                <i class="bi bi-heart-pulse"></i> View
+            </a>
+        </td>
+        <td>
+            <a href="{% url 'edit_member' member.id %}" class="btn btn-sm btn-warning">Edit</a>
+            <a href="{% url 'delete_member' member.id %}" class="btn btn-sm btn-danger"
+                onclick="return confirm('Delete this member?')">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "admin_base.html" %}
+
+{% block title %}Trainers{% endblock %}
+{% block page_title %}Trainers{% endblock %}
+
+{% block content %}
+
+<a href="{% url 'add_trainer' %}" class="btn btn-primary mb-3">Add Trainer</a>
+
+<table class="table table-bordered table-striped bg-white">
+    <tr>
+        <th>Name</th>
+        <th>Phone</th>
+        <th>Specialization</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for trainer in trainers %}
+    <tr>
+        <td>{{ trainer.name }}</td>
+        <td>{{ trainer.phone }}</td>
+        <td>
+            <span class="badge bg-primary">{{ trainer.specialization }}</span>
+        </td>
+        <td>
+            {% if trainer.is_active %}
+            <span class="badge bg-success">Active</span>
+            {% else %}
+            <span class="badge bg-secondary">Inactive</span>
+            {% endif %}
+        </td>
+        <td>
+            <a href="{% url 'edit_trainer' trainer.id %}" class="btn btn-sm btn-warning">Edit</a>
+            <a href="{% url 'delete_trainer' trainer.id %}" class="btn btn-sm btn-danger"
+                onclick="return confirm('Delete this trainer?')">Delete</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="5" class="text-center text-muted">No trainers added yet.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

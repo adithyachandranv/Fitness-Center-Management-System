@@ -1,0 +1,52 @@
+{% extends "admin_base.html" %}
+
+{% block title %}Attendance{% endblock %}
+{% block page_title %}Attendance Records{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <a href="{% url 'scan_qr' %}" class="btn btn-primary">
+        <i class="bi bi-qr-code-scan"></i> Scan QR Code
+    </a>
+
+    <form method="GET" class="d-flex align-items-center gap-2">
+        <label class="form-label mb-0">Filter by date:</label>
+        <input type="date" name="date" value="{{ date_filter }}" class="form-control" style="width: 200px;">
+        <button type="submit" class="btn btn-outline-secondary btn-sm">Filter</button>
+        {% if date_filter %}
+        <a href="{% url 'attendance_list' %}" class="btn btn-outline-danger btn-sm">Clear</a>
+        {% endif %}
+    </form>
+</div>
+
+<table class="table table-bordered table-striped bg-white">
+    <tr>
+        <th>#</th>
+        <th>Member Name</th>
+        <th>Phone</th>
+        <th>Date</th>
+        <th>Check-in Time</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for record in attendances %}
+    <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ record.member.name }}</td>
+        <td>{{ record.member.phone }}</td>
+        <td>{{ record.date }}</td>
+        <td>{{ record.check_in_time|time:"h:i A" }}</td>
+        <td>
+            <a href="{% url 'delete_attendance' record.id %}" class="btn btn-sm btn-danger"
+                onclick="return confirm('Remove this attendance record?')">Remove</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="6" class="text-center text-muted">No attendance records found.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

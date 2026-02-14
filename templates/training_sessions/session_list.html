@@ -1,0 +1,53 @@
+{% extends "admin_base.html" %}
+
+{% block title %}Sessions{% endblock %}
+{% block page_title %}Training Sessions{% endblock %}
+
+{% block content %}
+
+<div class="d-flex gap-2 mb-3">
+    <a href="{% url 'add_session' %}" class="btn btn-primary">Schedule Session</a>
+    <a href="{% url 'trainer_list' %}" class="btn btn-outline-secondary">Manage Trainers</a>
+</div>
+
+<table class="table table-bordered table-striped bg-white">
+    <tr>
+        <th>Trainer</th>
+        <th>Member</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Duration</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for session in sessions %}
+    <tr>
+        <td>{{ session.trainer.name }}</td>
+        <td>{{ session.member.name }}</td>
+        <td>{{ session.date|date:"M d, Y" }}</td>
+        <td>{{ session.start_time|time:"h:i A" }} – {{ session.end_time|time:"h:i A" }}</td>
+        <td>1 Hour</td>
+        <td>
+            {% if session.status == "Scheduled" %}
+            <span class="badge bg-info">Scheduled</span>
+            {% elif session.status == "Completed" %}
+            <span class="badge bg-success">Completed</span>
+            {% elif session.status == "Cancelled" %}
+            <span class="badge bg-secondary">Cancelled</span>
+            {% endif %}
+        </td>
+        <td>
+            <a href="{% url 'edit_session' session.id %}" class="btn btn-sm btn-warning">Edit</a>
+            <a href="{% url 'delete_session' session.id %}" class="btn btn-sm btn-danger"
+                onclick="return confirm('Delete this session?')">Delete</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="7" class="text-center text-muted">No sessions scheduled yet.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

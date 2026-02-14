@@ -1,0 +1,128 @@
+{% extends "admin_base.html" %}
+
+{% block title %}Scan QR Code{% endblock %}
+{% block page_title %}Scan QR Code{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body text-center">
+
+                <div id="reader" style="width: 100%; border: 2px solid #ddd; border-radius: 8px; overflow: hidden;">
+                </div>
+
+                <div id="scan-result" class="mt-3" style="display: none;">
+                    <div id="scan-alert" class="alert" role="alert"></div>
+                </div>
+
+                <div class="mt-3">
+                    <button id="start-btn" class="btn btn-success" onclick="startScanner()">Start Camera</button>
+                    <button id="stop-btn" class="btn btn-secondary" onclick="stopScanner()" style="display: none;">Stop
+                        Camera</button>
+                </div>
+
+                <p class="text-muted mt-3">Point the camera at a member's QR code to record attendance.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- html5-qrcode library from CDN -->
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+
+<script>
+    let html5QrCode = null;
+    let isScanning = false;
+    let lastScannedId = null;
+    let scanCooldown = false;
+
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+
+    function showResult(message, type) {
+        const resultDiv = document.getElementById('scan-result');
+        const alertDiv = document.getElementById('scan-alert');
+        resultDiv.style.display = 'block';
+
+        alertDiv.className = 'alert';
+        if (type === 'success') {
+            alertDiv.className += ' alert-success';
+        } else if (type === 'duplicate') {
+            alertDiv.className += ' alert-warning';
+        } else {
+            alertDiv.className += ' alert-danger';
+        }
+        alertDiv.textContent = message;
+
+        // Auto-hide after 4 seconds
+        setTimeout(() => {
+            resultDiv.style.display = 'none';
+            scanCooldown = false;
+        }, 4000);
+    }
+
+    function onScanSuccess(decodedText) {
+        if (scanCooldown) return;
+        scanCooldown = true;
+
+        const memberId = decodedText.trim();
+
+        // Send to backend
+        fetch("{% url 'process_scan' %}", {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': getCookie('csrftoken'),
+            },
+            body: JSON.stringify({ member_id: memberId })
+        })
+            .then(response => response.json())
+            .then(data => {
+                showResult(data.message, data.status);
+            })
+            .catch(err => {
+                showResult('Error processing scan. Please try again.', 'error');
+            });
+    }
+
+    function startScanner() {
+        html5QrCode = new Html5Qrcode("reader");
+        html5QrCode.start(
+            { facingMode: "environment" },
+            { fps: 10, qrbox: { width: 250, height: 250 } },
+            onScanSuccess
+        ).then(() => {
+            isScanning = true;
+            document.getElementById('start-btn').style.display = 'none';
+            document.getElementById('stop-btn').style.display = 'inline-block';
+        }).catch(err => {
+            showResult('Could not access camera. Please allow camera permission.', 'error');
+        });
+    }
+
+    function stopScanner() {
+        if (html5QrCode && isScanning) {
+            html5QrCode.stop().then(() => {
+                isScanning = false;
+                document.getElementById('start-btn').style.display = 'inline-block';
+                document.getElementById('stop-btn').style.display = 'none';
+            });
+        }
+    }
+</script>
+
+{% endblock %}

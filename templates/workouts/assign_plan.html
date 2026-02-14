@@ -1,0 +1,37 @@
+{% extends "admin_base.html" %}
+{% load widget_tweaks %}
+
+{% block title %}Assign Workout Plan{% endblock %}
+{% block page_title %}Assign Workout Plan to {{ member.name }}{% endblock %}
+
+{% block content %}
+
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        <p class="mb-3">
+            Assigning a workout plan to <strong>{{ member.name }}</strong> ({{ member.phone }})
+        </p>
+
+        {% if form.errors %}
+        <div class="alert alert-danger">
+            {{ form.errors }}
+        </div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label">Select Workout Plan</label>
+                {{ form.workout_plan }}
+            </div>
+
+            <button type="submit" class="btn btn-success">Assign Plan</button>
+            <a href="{% url 'member_list' %}" class="btn btn-secondary ms-2">Cancel</a>
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

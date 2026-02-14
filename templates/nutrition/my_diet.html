@@ -1,0 +1,67 @@
+{% extends "admin_base.html" %}
+
+{% block title %}My Diet Plan{% endblock %}
+{% block page_title %}My Diet & Nutrition Plan{% endblock %}
+
+{% block content %}
+
+{% if plan %}
+<div class="card shadow-sm">
+    <div class="card-header bg-success text-white">
+        <h5 class="mb-0">{{ plan.name }}</h5>
+    </div>
+    <div class="card-body">
+        <div class="row mb-3">
+            <div class="col-md-4">
+                <strong>Goal:</strong>
+                {% if plan.goal == "Weight Loss" %}
+                <span class="badge bg-info">Weight Loss</span>
+                {% elif plan.goal == "Muscle Gain" %}
+                <span class="badge bg-success">Muscle Gain</span>
+                {% elif plan.goal == "Maintenance" %}
+                <span class="badge bg-warning text-dark">Maintenance</span>
+                {% elif plan.goal == "General Health" %}
+                <span class="badge bg-primary">General Health</span>
+                {% endif %}
+            </div>
+            <div class="col-md-4">
+                <strong>Daily Calories:</strong> {{ plan.calories_per_day }} kcal
+            </div>
+            <div class="col-md-4">
+                <strong>Created:</strong> {{ plan.created_at|date:"M d, Y" }}
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <h6>Description</h6>
+            <p>{{ plan.description }}</p>
+        </div>
+
+        <div class="mb-3">
+            <h6>Meal Plan</h6>
+            <pre class="bg-light p-3 rounded">{{ plan.meal_plan }}</pre>
+        </div>
+
+        {% if plan.foods_to_avoid %}
+        <div class="mb-3">
+            <h6>Foods to Avoid</h6>
+            <pre class="bg-light p-3 rounded">{{ plan.foods_to_avoid }}</pre>
+        </div>
+        {% endif %}
+
+        {% if plan.notes %}
+        <div class="mb-3">
+            <h6>Notes</h6>
+            <p>{{ plan.notes }}</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% else %}
+<div class="alert alert-info">
+    <strong>No diet plan assigned.</strong>
+    Please contact the admin to get a diet plan assigned to you.
+</div>
+{% endif %}
+
+{% endblock %}

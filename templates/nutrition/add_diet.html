@@ -1,0 +1,64 @@
+{% extends "admin_base.html" %}
+{% load widget_tweaks %}
+
+{% block title %}Add Diet Plan{% endblock %}
+{% block page_title %}Add Diet Plan{% endblock %}
+
+{% block content %}
+
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        {% if form.errors %}
+        <div class="alert alert-danger">
+            {{ form.errors }}
+        </div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label">Plan Name</label>
+                {{ form.name }}
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Goal</label>
+                    {{ form.goal }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Calories Per Day</label>
+                    {{ form.calories_per_day }}
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Description</label>
+                {{ form.description }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Meal Plan</label>
+                {{ form.meal_plan }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Foods to Avoid</label>
+                {{ form.foods_to_avoid }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Notes</label>
+                {{ form.notes }}
+            </div>
+
+            <button class="btn btn-success">Save Diet Plan</button>
+            <a href="{% url 'diet_list' %}" class="btn btn-secondary ms-2">Cancel</a>
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

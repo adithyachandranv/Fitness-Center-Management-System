@@ -1,0 +1,66 @@
+{% extends "admin_base.html" %}
+{% load widget_tweaks %}
+
+{% block title %}Schedule Session{% endblock %}
+{% block page_title %}Schedule New Session{% endblock %}
+
+{% block content %}
+
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        {% if form.errors %}
+        <div class="alert alert-danger">{{ form.errors }}</div>
+        {% endif %}
+
+        {% if form.non_field_errors %}
+        <div class="alert alert-danger">
+            {% for error in form.non_field_errors %}
+            <p>{{ error }}</p>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Trainer</label>
+                    {{ form.trainer }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Member</label>
+                    {{ form.member }}
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Date</label>
+                    {{ form.date }}
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Start Time</label>
+                    {{ form.start_time }}
+                    <small class="text-muted">Session is 1 hour long</small>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Status</label>
+                    {{ form.status }}
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Notes</label>
+                {{ form.notes }}
+            </div>
+
+            <button class="btn btn-success">Schedule Session</button>
+            <a href="{% url 'session_list' %}" class="btn btn-secondary ms-2">Cancel</a>
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

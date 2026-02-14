@@ -1,0 +1,48 @@
+{% extends "admin_base.html" %}
+
+{% block title %}Workout Plans{% endblock %}
+{% block page_title %}Workout Plans{% endblock %}
+
+{% block content %}
+
+<a href="{% url 'add_plan' %}" class="btn btn-primary mb-3">Add Workout Plan</a>
+
+<table class="table table-bordered table-striped bg-white">
+    <tr>
+        <th>Name</th>
+        <th>Difficulty</th>
+        <th>Duration</th>
+        <th>Description</th>
+        <th>Created</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for plan in plans %}
+    <tr>
+        <td>{{ plan.name }}</td>
+        <td>
+            {% if plan.difficulty == "Beginner" %}
+            <span class="badge bg-success">Beginner</span>
+            {% elif plan.difficulty == "Intermediate" %}
+            <span class="badge bg-warning text-dark">Intermediate</span>
+            {% elif plan.difficulty == "Advanced" %}
+            <span class="badge bg-danger">Advanced</span>
+            {% endif %}
+        </td>
+        <td>{{ plan.duration_weeks }} weeks</td>
+        <td>{{ plan.description|truncatewords:15 }}</td>
+        <td>{{ plan.created_at|date:"M d, Y" }}</td>
+        <td>
+            <a href="{% url 'edit_plan' plan.id %}" class="btn btn-sm btn-warning">Edit</a>
+            <a href="{% url 'delete_plan' plan.id %}" class="btn btn-sm btn-danger"
+                onclick="return confirm('Delete this workout plan?')">Delete</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="6" class="text-center text-muted">No workout plans created yet.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

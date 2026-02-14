@@ -1,0 +1,63 @@
+{% extends "admin_base.html" %}
+{% load widget_tweaks %}
+
+{% block title %}Edit Member{% endblock %}
+{% block page_title %}Edit Member{% endblock %}
+
+{% block content %}
+
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        {% if form.errors %}
+        <div class="alert alert-danger">
+            {{ form.errors }}
+        </div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Full Name</label>
+                    {{ form.name }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Phone Number</label>
+                    {{ form.phone }}
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Change Password <small class="text-muted">(Optional)</small></label>
+                    {{ form.password }}
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Membership Plan</label>
+                    {{ form.membership_plan }}
+                    <small class="text-muted">Changing the plan recalculates expiry from today</small>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Current Expiry Date</label>
+                    <input type="text" class="form-control" value="{{ form.instance.expiry_date|date:'M d, Y' }}"
+                        readonly>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Amount Paid</label>
+                    <input type="text" class="form-control" value="₹{{ form.instance.amount_paid }}" readonly>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Update Member</button>
+            <a href="{% url 'member_list' %}" class="btn btn-secondary ms-2">Cancel</a>
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "admin_base.html" %}
+
+{% block title %}Diet Plans{% endblock %}
+{% block page_title %}Diet & Nutrition Plans{% endblock %}
+
+{% block content %}
+
+<a href="{% url 'add_diet' %}" class="btn btn-primary mb-3">Add Diet Plan</a>
+
+<table class="table table-bordered table-striped bg-white">
+    <tr>
+        <th>Name</th>
+        <th>Goal</th>
+        <th>Calories/Day</th>
+        <th>Description</th>
+        <th>Created</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for plan in plans %}
+    <tr>
+        <td>{{ plan.name }}</td>
+        <td>
+            {% if plan.goal == "Weight Loss" %}
+            <span class="badge bg-info">Weight Loss</span>
+            {% elif plan.goal == "Muscle Gain" %}
+            <span class="badge bg-success">Muscle Gain</span>
+            {% elif plan.goal == "Maintenance" %}
+            <span class="badge bg-warning text-dark">Maintenance</span>
+            {% elif plan.goal == "General Health" %}
+            <span class="badge bg-primary">General Health</span>
+            {% endif %}
+        </td>
+        <td>{{ plan.calories_per_day }} kcal</td>
+        <td>{{ plan.description|truncatewords:15 }}</td>
+        <td>{{ plan.created_at|date:"M d, Y" }}</td>
+        <td>
+            <a href="{% url 'edit_diet' plan.id %}" class="btn btn-sm btn-warning">Edit</a>
+            <a href="{% url 'delete_diet' plan.id %}" class="btn btn-sm btn-danger"
+                onclick="return confirm('Delete this diet plan?')">Delete</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="6" class="text-center text-muted">No diet plans created yet.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

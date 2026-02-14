@@ -1,0 +1,31 @@
+{% extends "admin_base.html" %}
+
+{% block title %}QR Code – {{ member.name }}{% endblock %}
+{% block page_title %}QR Code – {{ member.name }}{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow-sm text-center">
+            <div class="card-body">
+                <h5 class="card-title mb-1">{{ member.name }}</h5>
+                <p class="text-muted mb-3">{{ member.phone }}</p>
+
+                {% if member.qr_code %}
+                <img src="{{ member.qr_code.url }}" alt="QR Code for {{ member.name }}" class="img-fluid mb-3"
+                    style="max-width: 300px; border: 2px solid #eee; border-radius: 8px;">
+                {% endif %}
+
+                <div class="d-flex justify-content-center gap-2">
+                    <a href="{% url 'download_qr_code' member.id %}" class="btn btn-success">
+                        Download QR Code
+                    </a>
+                    <a href="{% url 'member_list' %}" class="btn btn-secondary">Back</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

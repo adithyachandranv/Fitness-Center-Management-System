@@ -1,0 +1,84 @@
+{% extends "admin_base.html" %}
+{% load widget_tweaks %}
+
+{% block title %}Add Member{% endblock %}
+{% block page_title %}Add Member{% endblock %}
+
+{% block content %}
+
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        {% if form.errors %}
+        <div class="alert alert-danger">
+            {{ form.errors }}
+        </div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Full Name</label>
+                    {{ form.name }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Phone Number</label>
+                    {{ form.phone }}
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Password</label>
+                    {{ form.password }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Membership Plan</label>
+                    {{ form.membership_plan }}
+                    <small class="text-muted" id="plan-info"></small>
+                </div>
+            </div>
+
+            <div class="alert alert-info" id="plan-summary" style="display: none;">
+                <strong>Plan:</strong> <span id="plan-name"></span> |
+                <strong>Duration:</strong> <span id="plan-duration"></span> |
+                <strong>Amount:</strong> ₹<span id="plan-amount"></span>
+            </div>
+
+            <button class="btn btn-success">Save Member</button>
+            <a href="{% url 'member_list' %}" class="btn btn-secondary ms-2">Cancel</a>
+        </form>
+
+    </div>
+</div>
+
+<script>
+    // Plan data for JS
+    const planData = {
+    {% for plan in plans %}
+    "{{ plan.id }}": {
+        "name": "{{ plan.name }}",
+            "months": { { plan.duration_months } },
+        "price": "{{ plan.price }}"
+    } {% if not forloop.last %}, {% endif %}
+    {% endfor %}
+};
+
+    document.getElementById('id_membership_plan').addEventListener('change', function () {
+        const planId = this.value;
+        const summary = document.getElementById('plan-summary');
+        if (planId && planData[planId]) {
+            const plan = planData[planId];
+            document.getElementById('plan-name').textContent = plan.name;
+            document.getElementById('plan-duration').textContent = plan.months + ' month(s)';
+            document.getElementById('plan-amount').textContent = plan.price;
+            summary.style.display = 'block';
+        } else {
+            summary.style.display = 'none';
+        }
+    });
+</script>
+
+{% endblock %}

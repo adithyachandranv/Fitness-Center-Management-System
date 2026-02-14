@@ -1,0 +1,54 @@
+{% extends "admin_base.html" %}
+{% load widget_tweaks %}
+
+{% block title %}Add Workout Plan{% endblock %}
+{% block page_title %}Add Workout Plan{% endblock %}
+
+{% block content %}
+
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        {% if form.errors %}
+        <div class="alert alert-danger">
+            {{ form.errors }}
+        </div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label">Plan Name</label>
+                {{ form.name }}
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Difficulty</label>
+                    {{ form.difficulty }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Duration (weeks)</label>
+                    {{ form.duration_weeks }}
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Description</label>
+                {{ form.description }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Exercises / Routine</label>
+                {{ form.exercises }}
+            </div>
+
+            <button class="btn btn-success">Save Plan</button>
+            <a href="{% url 'plan_list' %}" class="btn btn-secondary ms-2">Cancel</a>
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

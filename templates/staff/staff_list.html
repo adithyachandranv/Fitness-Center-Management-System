@@ -1,0 +1,50 @@
+{% extends "admin_base.html" %}
+
+{% block title %}Staff{% endblock %}
+{% block page_title %}Staff Management{% endblock %}
+
+{% block content %}
+
+<a href="{% url 'add_staff' %}" class="btn btn-primary mb-3">Add Staff</a>
+
+<table class="table table-bordered table-striped bg-white">
+    <tr>
+        <th>Name</th>
+        <th>Phone</th>
+        <th>Role</th>
+        <th>Shift</th>
+        <th>Salary</th>
+        <th>Join Date</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for person in staff %}
+    <tr>
+        <td>{{ person.name }}</td>
+        <td>{{ person.phone }}</td>
+        <td><span class="badge bg-primary">{{ person.role }}</span></td>
+        <td>{{ person.get_shift_display }}</td>
+        <td>₹{{ person.salary }}</td>
+        <td>{{ person.join_date|date:"M d, Y" }}</td>
+        <td>
+            {% if person.is_active %}
+            <span class="badge bg-success">Active</span>
+            {% else %}
+            <span class="badge bg-secondary">Inactive</span>
+            {% endif %}
+        </td>
+        <td>
+            <a href="{% url 'edit_staff' person.id %}" class="btn btn-sm btn-warning">Edit</a>
+            <a href="{% url 'delete_staff' person.id %}" class="btn btn-sm btn-danger"
+                onclick="return confirm('Delete this staff member?')">Delete</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="8" class="text-center text-muted">No staff members added yet.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

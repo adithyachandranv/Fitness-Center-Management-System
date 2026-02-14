@@ -1,0 +1,75 @@
+{% extends "admin_base.html" %}
+
+{% block title %}Edit Metrics - {{ member.name }}{% endblock %}
+{% block page_title %}Edit Metrics: {{ member.name }} ({{ entry.date|date:"M d, Y" }}){% endblock %}
+
+{% block content %}
+
+<a href="{% url 'member_metrics' member.pk %}" class="btn btn-outline-secondary mb-3">
+    <i class="bi bi-arrow-left"></i> Back to Metrics
+</a>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        {% if form.errors %}
+        <div class="alert alert-danger">
+            {{ form.errors }}
+        </div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Date</label>
+                    {{ form.date }}
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Weight (kg)</label>
+                    {{ form.weight }}
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Height (cm)</label>
+                    {{ form.height }}
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-3 mb-3">
+                    <label class="form-label">Body Fat %</label>
+                    {{ form.body_fat_percentage }}
+                </div>
+                <div class="col-md-3 mb-3">
+                    <label class="form-label">Chest (cm)</label>
+                    {{ form.chest }}
+                </div>
+                <div class="col-md-3 mb-3">
+                    <label class="form-label">Waist (cm)</label>
+                    {{ form.waist }}
+                </div>
+                <div class="col-md-3 mb-3">
+                    <label class="form-label">Hips (cm)</label>
+                    {{ form.hips }}
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-3 mb-3">
+                    <label class="form-label">Arms (cm)</label>
+                    {{ form.arms }}
+                </div>
+                <div class="col-md-9 mb-3">
+                    <label class="form-label">Notes</label>
+                    {{ form.notes }}
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+            <a href="{% url 'member_metrics' member.pk %}" class="btn btn-secondary ms-2">Cancel</a>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

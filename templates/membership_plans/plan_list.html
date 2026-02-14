@@ -1,0 +1,44 @@
+{% extends "admin_base.html" %}
+
+{% block title %}Membership Plans{% endblock %}
+{% block page_title %}Membership Plans{% endblock %}
+
+{% block content %}
+
+<a href="{% url 'add_membership_plan' %}" class="btn btn-primary mb-3">Add Plan</a>
+
+<table class="table table-bordered table-striped bg-white">
+    <tr>
+        <th>Plan Name</th>
+        <th>Duration</th>
+        <th>Price</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for plan in plans %}
+    <tr>
+        <td>{{ plan.name }}</td>
+        <td>{{ plan.duration_months }} Month{{ plan.duration_months|pluralize }}</td>
+        <td>₹{{ plan.price }}</td>
+        <td>
+            {% if plan.is_active %}
+            <span class="badge bg-success">Active</span>
+            {% else %}
+            <span class="badge bg-secondary">Inactive</span>
+            {% endif %}
+        </td>
+        <td>
+            <a href="{% url 'edit_membership_plan' plan.id %}" class="btn btn-sm btn-warning">Edit</a>
+            <a href="{% url 'delete_membership_plan' plan.id %}" class="btn btn-sm btn-danger"
+                onclick="return confirm('Delete this plan?')">Delete</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="5" class="text-center text-muted">No plans added yet.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}
